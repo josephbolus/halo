@@ -1,45 +1,53 @@
 # Submission
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
+<!-- One page at most. Draft prepared Dec 9, 2026; numbers land with the training run
+and must match competition/submission.yaml exactly before final_review flips to true. -->
 
 ## Track
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+- Track: ft-meta
+- Model: meta-models/Muse-Glimmer-30B
+- Best-use tracks: none
+- Team lead: @josephbolus
+- Branch of the public fork that holds the final code: work
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+We post-trained Muse Glimmer 30B with Halo (LoRA SFT) to review single Python functions
+for subtle, plausible-looking bugs. For every positive verdict the model must also emit a
+minimal counterexample input — a witness — which our harness executes against the clean
+reference implementation in a subprocess sandbox, so a catch is only counted when it is
+mechanically proven, with no LLM judge in the loop. The training set (1,052 rows) pairs
+real code with witness-verified buggy twins and is source-disjoint from three frozen eval
+sets, so the reported lift over base Glimmer is measured, not asserted.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+<!-- TODO-TRAINING: headline balanced accuracy on the frozen real OOD paired eval
+(base Glimmer vs The Reviewer), unit, GPU type/count, seed 17, repeats >= 3, then one
+line per measured point (synthetic n=91, OOD paired n=108, regtest localization n=74),
+slowdowns included. No number may appear here that submission.yaml does not hold. -->
 
 ## How to reproduce
 
 ```bash
-# the one command from run.command in submission.yaml
+# TODO-TRAINING: the one command from run.command in submission.yaml
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+<!-- TODO-TRAINING: GPUs needed, GPU type measured on, minutes it takes. -->
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+- meta-models/Muse-Glimmer-30B (Apache-2.0, pinned rev 1297fd7d) — base model
+- whitecircle/halo competition branch (Apache-2.0) — training stack and Glimmer recipes
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+Single Python functions only; no multi-file or repo-level bugs. Only 14/37 gold bugs in
+the real localization eval execute standalone in the sandbox (the rest need repo-level
+pytest regression tests). Training bugs are single-operator mutations plus real bug-fix
+twins; multi-edit real-world faults are out of distribution.
 
 ## Acknowledgment
 
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+- Rules read and accepted by: <!-- TODO-FINAL: @josephbolus, YYYY-MM-DD — filled at the final_review commit -->
