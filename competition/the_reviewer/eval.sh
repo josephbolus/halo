@@ -9,7 +9,7 @@
 # preds/report files and summary.json under competition/the_reviewer/results/.
 set -euo pipefail
 cd "$(dirname "$0")"
-MODEL="${1:-HALO_HF_NAMESPACE/the-reviewer-glimmer-30b-lora}"
+MODEL="${1:-xedeon/the-reviewer-glimmer-30b-lora}"
 ADAPTER="${2:-}"
 ARGS=(--model "$MODEL" --eval-dir eval_data --out-dir results --seed "${SEED:-17}")
 if [ -n "$ADAPTER" ]; then ARGS+=(--adapter "$ADAPTER"); fi

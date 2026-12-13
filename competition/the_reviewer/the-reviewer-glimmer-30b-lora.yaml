@@ -19,7 +19,7 @@ use_liger_kernel: false
 # HF_USER is replaced with the submitting account's namespace at launch time;
 # the canonical copy of this file in the fork records the exact repo used.
 dataset:
-- HALO_HF_NAMESPACE/the-reviewer-sft@train
+- xedeon/the-reviewer-sft@train
 conversation_field: messages
 test_size: 0.01
 
