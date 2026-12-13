@@ -143,7 +143,8 @@ def train(dataset_repo: str | None = None, hub_model_id: str | None = None) -> i
 
 @app.function(image=eval_image, gpu="B200", volumes={"/mnt/halo": volume},
               secrets=FUNC_SECRETS, timeout=2 * 3600)
-def evaluate(model: str, adapter: str | None, seed: int, tag: str) -> str:
+def evaluate(model: str, adapter: str | None, seed: int, tag: str,
+             sets: str | None = None) -> str:
     import subprocess
     import sys
 
@@ -154,6 +155,8 @@ def evaluate(model: str, adapter: str | None, seed: int, tag: str) -> str:
            "--eval-dir", "/opt/the_reviewer/eval_data", "--out-dir", out_dir]
     if adapter:
         cmd += ["--adapter", adapter]
+    if sets:
+        cmd += ["--sets", sets]
     proc = subprocess.run(cmd, capture_output=True, text=True)
     print(proc.stdout[-8000:])
     print(proc.stderr[-4000:], file=sys.stderr)

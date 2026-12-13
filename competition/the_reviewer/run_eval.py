@@ -99,6 +99,9 @@ def main(argv=None):
     p.add_argument("--eval-dir", default=str(Path(__file__).parent / "eval_data"))
     p.add_argument("--out-dir", default="results")
     p.add_argument("--max-new-tokens", type=int, default=512)
+    p.add_argument("--sets", default=None,
+                   help="comma-separated subset of eval sets to run "
+                        "(default: all); scoring is unchanged")
     args = p.parse_args(argv)
 
     import torch
@@ -137,7 +140,9 @@ def main(argv=None):
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     summary = {}
-    for name in EVAL_SETS:
+    eval_sets = ([s.strip() for s in args.sets.split(",") if s.strip()]
+                 if args.sets else EVAL_SETS)
+    for name in eval_sets:
         gold_path = Path(args.eval_dir) / f"{name}.jsonl"
         gold = load_jsonl(gold_path)
         preds = []

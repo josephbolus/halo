@@ -17,4 +17,5 @@ if [ "$ADAPTER" = "none" ]; then ADAPTER=""; fi
 # Outputs go OUTSIDE the repository tree (reproduce rules); override with OUT_DIR.
 ARGS=(--model "$MODEL" --eval-dir eval_data --out-dir "${OUT_DIR:-/tmp/the_reviewer_results}" --seed "${SEED:-17}")
 if [ -n "$ADAPTER" ]; then ARGS+=(--adapter "$ADAPTER"); fi
+if [ -n "${SETS:-}" ]; then ARGS+=(--sets "$SETS"); fi
 python3 run_eval.py "${ARGS[@]}"
