@@ -12,14 +12,14 @@ Prerequisites (one time):
     modal secret create huggingface-secret HF_TOKEN=<write-token>   # optional
 
 The huggingface-secret carries the Hub write token. Training only pushes
-when a hub_model_id is passed; with no Hub id, training reads the SFT rows
-from the copy baked into the training image (byte-identical to the staged
-HF dataset file) and checkpoints persist on the halo-runs volume.
-`publish` pushes a finished adapter from the volume to the Hub.
+when a hub_model_id is passed; checkpoints persist on the halo-runs volume
+either way. The default training dataset is the published Hub repo
+xedeon/the-reviewer-sft. `publish` pushes a finished adapter from the
+volume to the Hub.
 
 Usage:
     modal run modal_app.py::eval_base            # base Glimmer, frozen evals
-    modal run modal_app.py::train                # local dataset, no push
+    modal run modal_app.py::train                # default HF dataset, no push
     modal run modal_app.py::train --dataset-repo <ns>/the-reviewer-sft \
         --hub-model-id <ns>/the-reviewer-glimmer-30b-lora
     modal run modal_app.py::eval_tuned --seed 17 # then 18, 19 for repeats
@@ -42,6 +42,10 @@ ENV = {
     "HF_DATASETS_CACHE": "/mnt/halo/hf/datasets",
     "TMPDIR": "/mnt/halo/tmp",
     "HALO_DATA_ROOT": "/mnt/halo",
+    # Pin whitehalo's scratch to the volume: its findmnt auto-detection
+    # otherwise picks Modal's read-only /__modal/.debug_shell mount and the
+    # InlineConfig staging write fails with EROFS.
+    "HALO_SCRATCH": "/mnt/halo",
     "HALO_IN_CONTAINER": "1",
 }
 
@@ -57,26 +61,6 @@ image = (
 eval_image = image.add_local_dir(
     str(Path(__file__).parent), remote_path="/opt/the_reviewer"
 )
-
-SFT_LOCAL_FILE = "/opt/the_reviewer_data/sft_train_paired.jsonl"
-
-
-def _staged_sft_path() -> Path | None:
-    """The staged dataset file, resolved on the launcher's machine only.
-    Remotely this module is imported from a shallow path (e.g. /root), where
-    the relative lookup does not exist — return None there; the file is
-    already baked into the image by then."""
-    try:
-        candidate = (Path(__file__).resolve().parents[3] / "halo-reviewer"
-                     / "hf_upload" / "train" / "sft_train_paired.jsonl")
-    except IndexError:
-        return None
-    return candidate if candidate.exists() else None
-
-
-_sft_source = _staged_sft_path()
-train_image = (image.add_local_file(str(_sft_source), remote_path=SFT_LOCAL_FILE)
-               if _sft_source else image)
 
 volume = modal.Volume.from_name("halo-runs", create_if_missing=True, version=2)
 # The huggingface-secret is attached unconditionally: Modal forbids object
@@ -94,7 +78,7 @@ def _prep_volume():
         (Path("/mnt/halo") / subdir).mkdir(parents=True, exist_ok=True)
 
 
-@app.function(image=train_image, gpu="B200", volumes={"/mnt/halo": volume},
+@app.function(image=image, gpu="B200", volumes={"/mnt/halo": volume},
               secrets=FUNC_SECRETS, timeout=6 * 3600)
 def train(dataset_repo: str | None = None, hub_model_id: str | None = None) -> int:
     import os
@@ -103,19 +87,18 @@ def train(dataset_repo: str | None = None, hub_model_id: str | None = None) -> i
 
     _prep_volume()
     os.chdir("/workspace")
-    # No Hub dataset yet (no token): train on the baked-in copy of the exact
-    # staged dataset file. Halo's loader treats an absolute .jsonl path as a
-    # local data file and applies the same test_size re-split.
-    dataset = (f"{dataset_repo}@train",) if dataset_repo else (SFT_LOCAL_FILE,)
+    # Default dataset is the published Hub repo (public; the same rows as the
+    # staged file). An explicit dataset_repo overrides it.
+    dataset = (f"{dataset_repo or 'xedeon/the-reviewer-sft'}@train",)
     # Push only when a Hub id was given AND the secret actually reached us.
     push = bool(hub_model_id and os.environ.get("HF_TOKEN"))
     entry = wh.ConfigEntry
     cfg = wh.InlineConfig(
         model_name_or_path=BASE_MODEL,
-        model_revision="1297fd7dfeac4598948a5d15886968435c81c2b7",
         output_dir=Path("/mnt/halo/checkpoints/the-reviewer-glimmer-30b-lora"),
         dataset=dataset,
         extra=(
+            entry(key="model_revision", value="1297fd7dfeac4598948a5d15886968435c81c2b7"),
             entry(key="use_liger_kernel", value=False),
             entry(key="conversation_field", value="messages"),
             entry(key="test_size", value=0.01),

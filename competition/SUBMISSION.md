@@ -18,8 +18,11 @@ for subtle, plausible-looking bugs. For every positive verdict the model must al
 minimal counterexample input — a witness — which our harness executes against the clean
 reference implementation in a subprocess sandbox, so a catch is only counted when it is
 mechanically proven, with no LLM judge in the loop. The training set (1,052 rows) pairs
-real code with witness-verified buggy twins and is source-disjoint from three frozen eval
-sets, so the reported lift over base Glimmer is measured, not asserted.
+real open-source functions (CPython stdlib; pyrsistent, python-slugify, sortedcontainers,
+wcwidth, attrs, funcy, jmespath) and hand-written synthetic functions with witness-verified
+AST-mutated buggy twins. No real bug-fix commits are trained on — those appear only in the
+held-out eval sets, whose repos are disjoint from the training sources — so the reported
+lift over base Glimmer is measured, not asserted.
 
 ## Result
 
@@ -45,8 +48,8 @@ slowdowns included. No number may appear here that submission.yaml does not hold
 
 Single Python functions only; no multi-file or repo-level bugs. Only 14/37 gold bugs in
 the real localization eval execute standalone in the sandbox (the rest need repo-level
-pytest regression tests). Training bugs are single-operator mutations plus real bug-fix
-twins; multi-edit real-world faults are out of distribution.
+pytest regression tests). Training bugs are single-operator AST mutations; real
+multi-edit faults appear only in the held-out eval and are out of distribution.
 
 ## Acknowledgment
 

@@ -11,7 +11,7 @@ schema: 1
 track: "ft-meta"
 partner_tracks: []
 title: "The Reviewer: proof-carrying bug detection for Muse Glimmer"
-description: "Post-trained Muse Glimmer 30B to detect subtle bugs in single Python functions and prove each catch with a minimal counterexample input (witness) that is mechanically verified by executing it against the clean reference implementation in a subprocess sandbox — no LLM judge anywhere in the loop. Training data: 1,052 SFT rows built from 1,228 paired real-code items (614 buggy / 614 clean twins, every buggy item witness-verified) plus a synthetic AST-mutation corpus, source-function-disjoint from three frozen eval sets (synthetic n=91, real OOD paired n=108, real regression-test localization n=74). Scorer is fail-closed: unparseable output counts as invalid, never as clean."
+description: "Post-trained Muse Glimmer 30B to detect subtle bugs in single Python functions and prove each catch with a minimal counterexample input (witness) that is mechanically verified by executing it against the clean reference implementation in a subprocess sandbox — no LLM judge anywhere in the loop. Training data: 1,052 SFT rows filtered from a 1,228-item paired corpus — 824 rows are single-operator AST mutations of real open-source functions (CPython standard library; pyrsistent, python-slugify, sortedcontainers, wcwidth, attrs, funcy, jmespath) with clean twins, and 228 rows are AST mutations of hand-written synthetic functions; every buggy item witness-verified by execution. No real bug-fix commits are trained on: real commits appear only in the held-out eval sets, whose source repos (boltons, click, dateutil, more-itertools, packaging, toolz) are disjoint from the training sources. Three frozen eval sets: synthetic n=91, real OOD paired n=108, real regression-test localization n=74. Scorer is fail-closed: unparseable output counts as invalid, never as clean."
 base_commit: "f46dfdbb0bd1217101ed308fd449485d0602d01e"
 
 # 2. How we run it (every track)
@@ -48,7 +48,7 @@ finetune:
   command: ""       # TODO-TRAINING: the Halo training command actually run (seed 17)
   dataset: ""       # TODO-PUBLISH: HuggingFace dataset repo holding the FULL training set (sft_train_paired.jsonl, 1,052 rows)
   dataset_code: ""  # TODO-TRAINING: path, in the fork, of the dataset-generation code ported from halo-reviewer (build_dataset.py + mutation operators)
-  generated_with: []  # no LLM generation: AST-mutation operators over real code + real git bug-fix commits; all witnesses execution-verified
+  generated_with: []  # no LLM generation: AST-mutation operators over real open-source functions and hand-written synthetic functions; all witnesses execution-verified; no real bug-fix commits in training (eval only)
   eval_command: ""  # TODO-TRAINING: ONE command that scores a model (run by judges on base and ours, 3 seeds)
   eval_data: ""     # TODO-PUBLISH: HuggingFace location of the frozen eval sets
   post: ""          # TODO-PUBLISH: X post URL about the fine-tune, linking the writeup (required for final submission)
@@ -70,5 +70,5 @@ artifacts: []
 agents:
   - {name: "Muse", model: "Muse Wonder"}
 notes: "Solo entry by Joseph Bolus, built with an autonomous agent loop. Proxy-model rehearsals (Qwen2.5-Coder-1.5B on Colab) informed the recipe but are NOT the submitted artifact: the judged checkpoint comes from a Halo recipe run on Muse Glimmer 30B. The witness attached to each positive verdict is executed in a sandbox against the clean reference, so every claimed catch carries a runnable reproducer."
-limitations: "Single Python functions only; no multi-file or repo-level bugs. Only 14/37 gold bugs in the real localization eval execute standalone in the sandbox (the rest need repo-level pytest regression tests). Training bugs are single-operator mutations plus real bug-fix twins; multi-edit real-world faults are out of distribution. Base-vs-tuned numbers are reported on identical frozen evals with the same seed."
+limitations: "Single Python functions only; no multi-file or repo-level bugs. Only 14/37 gold bugs in the real localization eval execute standalone in the sandbox (the rest need repo-level pytest regression tests). Training bugs are single-operator AST mutations; real multi-edit faults appear only in the held-out eval and are out of distribution for the trainer. Base-vs-tuned numbers are reported on identical frozen evals with the same seed."
 extra: {model: "meta-models/Muse-Glimmer-30B"}
