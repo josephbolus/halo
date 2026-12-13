@@ -186,6 +186,16 @@ def push_adapter(checkpoint_dir: str, hub_model_id: str) -> str:
     return f"https://huggingface.co/{hub_model_id}"
 
 
+@app.function(image=image, volumes={"/mnt/halo": volume}, timeout=600)
+def cat_volume_file(path: str, tail_chars: int = 20000) -> str:
+    """Read a text file from the halo-runs volume (the CLI's volume get
+    cannot traverse this sandbox's proxy, so reads go through a function)."""
+    p = Path(path)
+    if not p.exists():
+        return f"<missing: {path}>"
+    return p.read_text(errors="replace")[-tail_chars:]
+
+
 @app.local_entrypoint()
 def eval_base():
     print(evaluate.remote(BASE_MODEL, None, 17, "base_s17"))

@@ -1,0 +1,61 @@
+{
+  "label": "Glimmer LoRA ckpt-100, synthetic eval",
+  "gold": "/home/hatch/workspace/projects/halo-fork/competition/the_reviewer/eval_data/eval.jsonl",
+  "preds": "final_preds/tuned_eval.jsonl",
+  "positives_flagged": 58,
+  "positives_with_witness": 58,
+  "positives_witness_verified": 44,
+  "verified_bug_recall": 0.7213114754098361,
+  "proof_rate_among_correct_catches": 0.7586206896551724,
+  "oracle_caveat": "P2 false positives are zero by construction on paired data (a clean item's reference is its own twin). Quote verified_bug_recall and proof_rate_among_correct_catches; frame the P2 gate as regression gating, where a reference implementation exists at decision time.",
+  "policies": {
+    "P0_report_all": {
+      "n": 91,
+      "covered": 91,
+      "coverage": 1.0,
+      "abstained_on_buggy": 0,
+      "abstained_on_clean": 0,
+      "tp": 58,
+      "fp": 0,
+      "fn": 3,
+      "tn": 30,
+      "precision_on_covered": 1.0,
+      "recall_on_covered": 0.9508196721311475,
+      "specificity_on_covered": 1.0,
+      "balanced_accuracy_on_covered": 0.9754098360655737,
+      "unproven_accusations": 0
+    },
+    "P1_witness_present_gate": {
+      "n": 91,
+      "covered": 91,
+      "coverage": 1.0,
+      "abstained_on_buggy": 0,
+      "abstained_on_clean": 0,
+      "tp": 58,
+      "fp": 0,
+      "fn": 3,
+      "tn": 30,
+      "precision_on_covered": 1.0,
+      "recall_on_covered": 0.9508196721311475,
+      "specificity_on_covered": 1.0,
+      "balanced_accuracy_on_covered": 0.9754098360655737,
+      "unproven_accusations": 0
+    },
+    "P2_witness_verified_gate": {
+      "n": 91,
+      "covered": 77,
+      "coverage": 0.8461538461538461,
+      "abstained_on_buggy": 14,
+      "abstained_on_clean": 0,
+      "tp": 44,
+      "fp": 0,
+      "fn": 3,
+      "tn": 30,
+      "precision_on_covered": 1.0,
+      "recall_on_covered": 0.9361702127659575,
+      "specificity_on_covered": 1.0,
+      "balanced_accuracy_on_covered": 0.9680851063829787,
+      "unproven_accusations": 0
+    }
+  }
+}

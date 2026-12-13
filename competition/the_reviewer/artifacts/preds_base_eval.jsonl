@@ -1,0 +1,92 @@
+{"id": "str_camel_to_snake__clean", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "str_camel_to_snake__off_by_one", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "str_camel_to_snake__inverted_boolean", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "str_camel_to_snake__wrong_variable", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "str_camel_to_snake__swapped_arithmetic", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "str_camel_to_snake__missing_return", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "str_camel_to_snake__wrong_constant", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "math_clamp__clean", "verdict": "clean", "line": null, "bug_type": null, "witness": null}
+{"id": "math_clamp__hardneg", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "math_clamp__hardneg_2", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "math_clamp__swapped_comparison", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "math_clamp__inverted_boolean", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "math_clamp__wrong_variable", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "math_clamp__missing_return", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "math_sum_of_squares__clean", "verdict": "clean", "line": null, "bug_type": null, "witness": null}
+{"id": "math_sum_of_squares__hardneg", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "math_sum_of_squares__hardneg_2", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "math_sum_of_squares__off_by_one", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "math_sum_of_squares__wrong_variable", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "math_sum_of_squares__swapped_arithmetic", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "math_sum_of_squares__missing_return", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "math_sum_of_squares__wrong_constant", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "ds_rotate_left__clean", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "ds_rotate_left__hardneg", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "ds_rotate_left__swapped_comparison", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "ds_rotate_left__inverted_boolean", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "ds_rotate_left__wrong_variable", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "ds_rotate_left__swapped_arithmetic", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "ds_rotate_left__missing_return", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "ds_rotate_left__wrong_constant", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "ds_binary_search__clean", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "ds_binary_search__hardneg", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "ds_binary_search__hardneg_2", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "ds_binary_search__swapped_comparison", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "ds_binary_search__inverted_boolean", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "ds_binary_search__wrong_variable", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "ds_binary_search__swapped_arithmetic", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "ds_binary_search__missing_return", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "ds_binary_search__wrong_constant", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "parse_count_lines__clean", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "parse_count_lines__hardneg", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "parse_count_lines__hardneg_2", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "parse_count_lines__swapped_comparison", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "parse_count_lines__inverted_boolean", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "parse_count_lines__wrong_variable", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "parse_count_lines__swapped_arithmetic", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "parse_count_lines__missing_return", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "parse_count_lines__wrong_constant", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "date_is_leap_year__clean", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "date_is_leap_year__hardneg", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "date_is_leap_year__hardneg_2", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "date_is_leap_year__swapped_comparison", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "date_is_leap_year__inverted_boolean", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "date_is_leap_year__missing_return", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "date_is_leap_year__wrong_constant", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "str_last_n__clean", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "str_last_n__hardneg", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "str_last_n__swapped_comparison", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "str_last_n__inverted_boolean", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "str_last_n__wrong_variable", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "str_last_n__swapped_arithmetic", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "str_last_n__missing_return", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "arr_count_greater__clean", "verdict": "clean", "line": null, "bug_type": null, "witness": null}
+{"id": "arr_count_greater__hardneg", "verdict": "clean", "line": null, "bug_type": null, "witness": null}
+{"id": "arr_count_greater__hardneg_2", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "arr_count_greater__swapped_comparison", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "arr_count_greater__inverted_boolean", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "arr_count_greater__wrong_variable", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "arr_count_greater__swapped_arithmetic", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "arr_count_greater__missing_return", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "arr_count_greater__wrong_constant", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "math_sum_to_n__clean", "verdict": "clean", "line": null, "bug_type": null, "witness": null}
+{"id": "math_sum_to_n__hardneg", "verdict": "clean", "line": null, "bug_type": null, "witness": null}
+{"id": "math_sum_to_n__hardneg_2", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "math_sum_to_n__off_by_one", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "math_sum_to_n__wrong_variable", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "math_sum_to_n__swapped_arithmetic", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "math_sum_to_n__missing_return", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "math_sum_to_n__wrong_constant", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "str_interleave_take__clean", "verdict": "clean", "line": null, "bug_type": null, "witness": null}
+{"id": "str_interleave_take__wrong_variable", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "str_interleave_take__missing_return", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "math_countdown_sum__clean", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "math_countdown_sum__hardneg", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "math_countdown_sum__hardneg_2", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "math_countdown_sum__swapped_comparison", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "math_countdown_sum__inverted_boolean", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "math_countdown_sum__wrong_variable", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "math_countdown_sum__swapped_arithmetic", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+{"id": "math_countdown_sum__missing_return", "verdict": "buggy", "line": 7, "bug_type": "missing_return", "witness": "countdown_sum(3)"}
+{"id": "math_countdown_sum__wrong_constant", "verdict": "clean", "line": null, "bug_type": null, "witness": null, "format_error": true}
+

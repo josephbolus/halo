@@ -1,0 +1,20 @@
+items scored:          91 (missing predictions: 0)
+format failures:       0 (rate 0.000) - INVALID, not clean
+detection accuracy:    0.967  95% CI [0.923, 1.000]
+bug recall:            0.951
+localization accuracy: 0.914
+false-positive rate:   0.000
+precision / F1:        1.000 / 0.975  95% CI [0.941, 1.000]
+balanced accuracy:     0.975
+bug_type accuracy:     0.948
+joint exact-match:     0.890
+line grounding:        58/58 in-bounds (rate 1.000), 0 out-of-bounds, delta mean -0.1 median +0 range [-1, +1], exact 53
+witness execution:     44/58 verified (rate 0.759)
+per-operator (n, recall, loc, type):
+  inverted_boolean     n=  9 recall=1.00 loc=1.00 type=1.00
+  missing_return       n= 12 recall=0.92 loc=0.91 type=1.00
+  off_by_one           n=  3 recall=1.00 loc=0.67 type=0.00
+  swapped_arithmetic   n=  9 recall=1.00 loc=0.89 type=1.00
+  swapped_comparison   n=  8 recall=1.00 loc=0.88 type=1.00
+  wrong_constant       n=  9 recall=0.78 loc=0.86 type=1.00
+  wrong_variable       n= 11 recall=1.00 loc=1.00 type=1.00

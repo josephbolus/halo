@@ -1,0 +1,15 @@
+{
+  "model": "meta-models/Muse-Glimmer-30B",
+  "adapter": null,
+  "seed": 17,
+  "sets": {
+    "ood_paired": {
+      "n": 108,
+      "balanced_accuracy": 0.0,
+      "detection_accuracy": 0.0,
+      "bug_recall": 0.0,
+      "format_failure_rate": 1.0,
+      "witness_verified_rate": null
+    }
+  }
+}

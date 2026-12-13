@@ -1,0 +1,13 @@
+items scored:          74 (missing predictions: 0)
+format failures:       0 (rate 0.000) - INVALID, not clean
+detection accuracy:    0.541  95% CI [0.419, 0.649]
+bug recall:            0.081
+localization accuracy: 0.333
+false-positive rate:   0.000
+precision / F1:        1.000 / 0.150  95% CI [0.000, 0.304]
+balanced accuracy:     0.541
+bug_type accuracy:     N/A (excluded: 3 placeholder gold labels, not a taxonomy)
+joint exact-match:     0.514
+line grounding:        3/3 in-bounds (rate 1.000), 0 out-of-bounds, delta mean -9.7 median -4 range [-25, +0], exact 1
+per-operator (n, recall, loc, type):
+  real_history         n= 37 recall=0.08 loc=0.33 type=N/A

@@ -1,0 +1,23 @@
+{
+  "model": "meta-models/Muse-Glimmer-30B",
+  "adapter": "/mnt/halo/checkpoints/the-reviewer-glimmer-30b-lora/checkpoint-100",
+  "seed": 17,
+  "sets": {
+    "eval": {
+      "n": 91,
+      "balanced_accuracy": 0.9754098360655737,
+      "detection_accuracy": 0.967032967032967,
+      "bug_recall": 0.9508196721311475,
+      "format_failure_rate": 0.0,
+      "witness_verified_rate": 0.7586206896551724
+    },
+    "ood_regtest_loc_v2": {
+      "n": 74,
+      "balanced_accuracy": 0.5405405405405406,
+      "detection_accuracy": 0.5405405405405406,
+      "bug_recall": 0.08108108108108109,
+      "format_failure_rate": 0.0,
+      "witness_verified_rate": null
+    }
+  }
+}
